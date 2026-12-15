@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cartão de Natal da Equipe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-deep: #030b1a;
+      --navy-mid: #081a38;
+      --navy-light: #0f2c5c;
+      --yellow-msg: #ffd84d;
+      --yellow-glow: rgba(255, 216, 77, 0.28);
+      --gold-soft: #f5e6b3;
+      --white-soft: rgba(255, 255, 255, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--navy-deep);
+      color: #fff;
+      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(
+        180deg,
+        #020814 0%,
+        #071734 25%,
+        #0c254e 50%,
+        #081b3d 75%,
+        #030b1a 100%
+      );
+      background-attachment: fixed;
+    }
+
+    /* Fundo fixo com gradiente sutil e partículas transparentes */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Barra de progresso discreta no topo */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(255, 216, 77, 0.4), var(--yellow-msg));
+      box-shadow: 0 0 10px var(--yellow-glow);
+      z-index: 50;
+      transition: width 0.08s linear;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===========================
+       1. HERO - BOLA DE NATAL
+       =========================== */
+    .hero-section {
+      position: relative;
+      height: 115dvh;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px 64px;
+      text-align: center;
+    }
+
+    .hero-ornament-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      will-change: transform, opacity;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 260px;
+      height: 260px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 216, 77, 0.16) 0%, rgba(15, 44, 92, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-ball {
+      position: relative;
+      z-index: 1;
+      width: min(72vw, 310px);
+      height: auto;
+      filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.55));
+      animation: gentleFloat 4.5s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .hero-subtitle {
+      margin-top: 18px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.75rem, 6.5vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--yellow-msg);
+      text-shadow: 0 2px 18px var(--yellow-glow);
+    }
+
+    .hero-caption {
+      margin-top: 6px;
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 0.04em;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255, 216, 77, 0.8);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      animation: hintPulse 2.2s ease-in-out infinite;
+    }
+
+    .scroll-hint svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+    }
+
+    /* ===========================
+       2. SEÇÕES INDIVIDUAIS (SCROLL SEQUENCE)
+       =========================== */
+    .member-section {
+      position: relative;
+      height: 190dvh;
+    }
+
+    .member-sticky {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px 28px;
+      overflow: hidden;
+    }
+
+    .member-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      will-change: transform, opacity;
+      opacity: 0;
+    }
+
+    .member-canvas-wrap {
+      position: relative;
+      width: min(74vw, 320px);
+      aspect-ratio: 9 / 16;
+      max-height: 60dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .member-canvas {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
+    }
+
+    /* Cartão da mensagem abaixo da pessoa */
+    .member-card {
+      width: 100%;
+      max-width: 380px;
+      margin-top: 8px;
+      padding: 14px 18px 16px;
+      text-align: center;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(10, 29, 64, 0.55) 0%, rgba(4, 13, 30, 0.72) 100%);
+      border: 1px solid rgba(255, 216, 77, 0.22);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      will-change: transform, opacity;
+    }
+
+    .member-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.5rem, 5.5vw, 1.95rem);
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .member-message {
+      font-size: clamp(0.95rem, 3.6vw, 1.08rem);
+      line-height: 1.45;
+      font-weight: 400;
+      color: var(--yellow-msg);
+      text-shadow: 0 1px 12px rgba(255, 216, 77, 0.2);
+    }
+
+    /* ===========================
+       3. SEÇÃO FINAL - TODOS JUNTOS LADO A LADO
+       =========================== */
+    .finale-section {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 10px 56px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .finale-header {
+      margin-bottom: 18px;
+      padding: 0 16px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .finale-section.is-visible .finale-header {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .finale-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 7.5vw, 3.1rem);
+      font-weight: 700;
+      color: var(--yellow-msg);
+      text-shadow: 0 2px 22px var(--yellow-glow);
+      line-height: 1.1;
+    }
+
+    .finale-subtitle {
+      margin-top: 8px;
+      font-size: clamp(0.9rem, 3.5vw, 1.05rem);
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 300;
+    }
+
+    /* Todos lado a lado na mesma linha */
+    .team-lineup {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: flex-end;
+      justify-content: center;
+      margin: 12px auto 18px;
+      padding: 0 4px;
+    }
+
+    .lineup-person {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0 -18px;
+      position: relative;
+      opacity: 0;
+      transform: translateY(30px) scale(0.92);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .finale-section.is-visible .lineup-person {
+      opacity: 1;
+      transform: translateY(var(--y-offset, 0px)) scale(var(--depth-scale, 1));
+    }
+
+    .finale-section.is-visible .lineup-person:nth-child(1) { transition-delay: 0.05s; }
+    .finale-section.is-visible .lineup-person:nth-child(2) { transition-delay: 0.14s; }
+    .finale-section.is-visible .lineup-person:nth-child(3) { transition-delay: 0.23s; }
+    .finale-section.is-visible .lineup-person:nth-child(4) { transition-delay: 0.32s; }
+    .finale-section.is-visible .lineup-person:nth-child(5) { transition-delay: 0.41s; }
+    .finale-section.is-visible .lineup-person:nth-child(6) { transition-delay: 0.50s; }
+
+    .lineup-person canvas {
+      width: 155%;
+      max-width: 195px;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.5));
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .lineup-name {
+      margin-top: 4px;
+      font-size: clamp(0.62rem, 2.4vw, 0.85rem);
+      font-weight: 500;
+      color: var(--yellow-msg);
+      letter-spacing: 0.02em;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
+    }
+
+    .finale-footer-msg {
+      max-width: 420px;
+      margin-top: 8px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: rgba(8, 26, 56, 0.5);
+      border: 1px solid rgba(255, 216, 77, 0.2);
+      color: var(--yellow-msg);
+      font-size: clamp(0.92rem, 3.6vw, 1.05rem);
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s ease 0.55s, transform 0.8s ease 0.55s;
+    }
+
+    .finale-section.is-visible .finale-footer-msg {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.45; transform: translate(-50%, 0); }
+      50% { opacity: 1; transform: translate(-50%, 6px); }
+    }
+
+    @media (min-width: 768px) {
+      .member-canvas-wrap {
+        width: 300px;
+        max-height: 62dvh;
+      }
+      .lineup-person {
+        margin: 0 -14px;
+      }
+      .lineup-person canvas {
+        width: 128%;
+        max-width: 210px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <main>
+    <!-- 1. BOLA DE NATAL -->
+    <section class="hero-section" id="hero">
+      <div class="hero-ornament-wrap" id="hero-ornament">
+        <div class="hero-glow"></div>
+        <img
+          src="assets/bola.webp"
+          alt="Bola de Natal"
+          class="hero-ball"
+          width="600"
+          height="848"
+          decoding="async"
+        />
+        <h1 class="hero-subtitle">Feliz Natal</h1>
+        <p class="hero-caption">Uma mensagem especial da nossa equipe</p>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Role para abrir</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. SEQUÊNCIAS DA EQUIPE (geradas via JS) -->
+    <div id="team-sections"></div>
+
+    <!-- 3. TODOS JUNTOS LADO A LADO -->
+    <section class="finale-section" id="finale">
+      <div class="finale-header">
+        <h2 class="finale-title">Boas Festas!</h2>
+        <p class="finale-subtitle">Com carinho, toda a nossa equipe</p>
+      </div>
+
+      <div class="team-lineup" id="team-lineup"></div>
+
+      <p class="finale-footer-msg">
+        Feliz Natal! Celebre Jesus, o maior presente que Deus nos deu.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO DA EQUIPE (edite aqui as mensagens de cada pessoa depois!)
+    // =========================================================================
+    const DEFAULT_MESSAGE = "Feliz Natal! Celebre Jesus, o maior presente que Deus nos deu.";
+
+    const TEAM = [
+      {
+        id: "aurelio",
+        name: "Aurélio",
+        frames: 37,
+        finaleFrame: 18,
+        message: DEFAULT_MESSAGE,
+      },
+      {
+        id: "jane",
+        name: "Jane",
+        frames: 37,
+        finaleFrame: 18,
+        message: DEFAULT_MESSAGE,
+      },
+      {
+        id: "jesse",
+        name: "Jesse",
+        frames: 37,
+        finaleFrame: 18,
+        message: DEFAULT_MESSAGE,
+      },
+      {
+        id: "cris",
+        name: "Cris",
+        frames: 37,
+        finaleFrame: 18,
+        message: DEFAULT_MESSAGE,
+      },
+      {
+        id: "paz",
+        name: "Paz",
+        frames: 41,
+        finaleFrame: 20,
+        message: DEFAULT_MESSAGE,
+      },
+      {
+        id: "patricia",
+        name: "Patricia",
+        frames: 37,
+        finaleFrame: 18,
+        message: DEFAULT_MESSAGE,
+      },
+    ];
+
+    const pad3 = (n) => String(n).padStart(3, "0");
+    const frameUrl = (id, idx) => `assets/${id}/${pad3(idx)}.webp`;
+
+    // =========================================================================
+    // 1. PARTÍCULAS TRANSPARENTES NO FUNDO AZUL MARINHO
+    // =========================================================================
+    (function initParticles() {
+      const canvas = document.getElementById("particles-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createParticles() {
+        const count = width < 600 ? 38 : 65;
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.4 + 0.8,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -(Math.random() * 0.35 + 0.12),
+          alpha: Math.random() * 0.35 + 0.08,
+          pulseSpeed: Math.random() * 0.015 + 0.005,
+          phase: Math.random() * Math.PI * 2,
+          warm: Math.random() > 0.65,
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.phase += p.pulseSpeed;
+
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          const currentAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.warm
+            ? `rgba(255, 224, 120, ${currentAlpha})`
+            : `rgba(210, 230, 255, ${currentAlpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      createParticles();
+      draw();
+      window.addEventListener("resize", () => {
+        resize();
+        createParticles();
+      }, { passive: true });
+    })();
+
+    // =========================================================================
+    // 2. MONTAGEM DO DOM DA EQUIPE + CACHE PROGRESSIVO DE FRAMES
+    // =========================================================================
+    const teamSectionsRoot = document.getElementById("team-sections");
+    const teamLineupRoot = document.getElementById("team-lineup");
+
+    const imageCache = new Map(); // key: `${id}:${idx}` -> HTMLImageElement
+    const sectionControllers = [];
+
+    function loadFrame(id, idx, onLoad) {
+      const key = `${id}:${idx}`;
+      if (imageCache.has(key)) {
+        const cached = imageCache.get(key);
+        if (cached.complete && cached.naturalWidth > 0 && onLoad) onLoad(cached);
+        return cached;
+      }
+      const img = new Image();
+      img.decoding = "async";
+      img.src = frameUrl(id, idx);
+      if (onLoad) {
+        img.addEventListener("load", () => onLoad(img), { once: true });
+      }
+      imageCache.set(key, img);
+      return img;
+    }
+
+    function preloadPerson(person) {
+      if (person._preloaded) return;
+      person._preloaded = true;
+      for (let i = 0; i < person.frames; i++) {
+        loadFrame(person.id, i);
+      }
+    }
+
+    TEAM.forEach((person, index) => {
+      // Seção individual de scroll
+      const section = document.createElement("section");
+      section.className = "member-section";
+      section.dataset.member = person.id;
+
+      section.innerHTML = `
+        <div class="member-sticky">
+          <div class="member-stage">
+            <div class="member-canvas-wrap">
+              <canvas class="member-canvas" width="480" height="854"></canvas>
+            </div>
+            <div class="member-card">
+              <h2 class="member-name">${person.name}</h2>
+              <p class="member-message">${person.message}</p>
+            </div>
+          </div>
+        </div>
+      `;
+      teamSectionsRoot.appendChild(section);
+
+      const stage = section.querySelector(".member-stage");
+      const canvas = section.querySelector(".member-canvas");
+      const ctx = canvas.getContext("2d");
+
+      // Carrega o primeiro frame imediatamente para evitar tela vazia
+      let currentDrawnFrame = -1;
+      function drawFrame(idx) {
+        if (idx === currentDrawnFrame) return;
+        const img = loadFrame(person.id, idx, (loadedImg) => {
+          if (currentDrawnFrame === idx) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(loadedImg, 0, 0, canvas.width, canvas.height);
+          }
+        });
+        currentDrawnFrame = idx;
+        if (img.complete && img.naturalWidth > 0) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      drawFrame(0);
+
+      sectionControllers.push({
+        index,
+        person,
+        section,
+        stage,
+        drawFrame,
+      });
+    });
+
+    // Monta o finale com Patricia no meio, sobreposição e profundidade
+    const FINALE_ORDER = [
+      { id: "aurelio",  z: 2, scale: 0.93, y: "6px"  },
+      { id: "jane",     z: 4, scale: 0.98, y: "2px"  },
+      { id: "patricia", z: 6, scale: 1.06, y: "-4px" },
+      { id: "jesse",    z: 5, scale: 1.00, y: "0px"  },
+      { id: "cris",     z: 3, scale: 0.95, y: "5px"  },
+      { id: "paz",      z: 1, scale: 0.91, y: "8px"  },
+    ];
+
+    const finaleControllers = FINALE_ORDER.map((cfg, idx) => {
+      const person = TEAM.find((p) => p.id === cfg.id);
+      const lineupItem = document.createElement("div");
+      lineupItem.className = "lineup-person";
+      lineupItem.style.zIndex = String(cfg.z);
+      lineupItem.style.setProperty("--depth-scale", String(cfg.scale));
+      lineupItem.style.setProperty("--y-offset", cfg.y);
+      lineupItem.innerHTML = `
+        <canvas width="480" height="854" aria-label="${person.name}"></canvas>
+        <span class="lineup-name">${person.name}</span>
+      `;
+      teamLineupRoot.appendChild(lineupItem);
+
+      const canvas = lineupItem.querySelector("canvas");
+      const ctx = canvas.getContext("2d");
+      return {
+        person,
+        canvas,
+        ctx,
+        frame: Math.floor((idx * 6) % person.frames),
+        dir: 1,
+      };
+    });
+
+    // Animação contínua (vai e volta / ping-pong) no finale quando visível na tela
+    let finaleActive = false;
+    let lastFinaleTime = 0;
+    const FINALE_FPS_MS = 1000 / 16;
+
+    function animateFinale(now) {
+      if (!finaleActive) return;
+      requestAnimationFrame(animateFinale);
+      if (now - lastFinaleTime < FINALE_FPS_MS) return;
+      lastFinaleTime = now;
+
+      for (const fc of finaleControllers) {
+        fc.frame += fc.dir;
+        if (fc.frame >= fc.person.frames - 1) {
+          fc.frame = fc.person.frames - 1;
+          fc.dir = -1;
+        } else if (fc.frame <= 0) {
+          fc.frame = 0;
+          fc.dir = 1;
+        }
+        const img = loadFrame(fc.person.id, fc.frame);
+        if (img.complete && img.naturalWidth > 0) {
+          fc.ctx.clearRect(0, 0, fc.canvas.width, fc.canvas.height);
+          fc.ctx.drawImage(img, 0, 0, fc.canvas.width, fc.canvas.height);
+        }
+      }
+    }
+
+    // Pré-carrega o primeiro integrante logo no início
+    preloadPerson(TEAM[0]);
+
+    // =========================================================================
+    // 3. CONTROLE DE SCROLL SUAVE (BOLA -> INTEGRANTES -> FINALE)
+    // =========================================================================
+    const heroOrnament = document.getElementById("hero-ornament");
+    const heroSection = document.getElementById("hero");
+    const progressBar = document.getElementById("scroll-progress");
+    const finaleSection = document.getElementById("finale");
+
+    let ticking = false;
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function updateOnScroll() {
+      ticking = false;
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight;
+      const maxScroll = document.documentElement.scrollHeight - vh;
+
+      // Barra de progresso global
+      if (maxScroll > 0) {
+        progressBar.style.width = `${clamp((scrollY / maxScroll) * 100, 0, 100)}%`;
+      }
+
+      // Efeito suave de saída na Bola de Natal
+      const heroRect = heroSection.getBoundingClientRect();
+      const heroProgress = clamp(-heroRect.top / (heroRect.height * 0.75), 0, 1);
+      heroOrnament.style.opacity = String(1 - heroProgress);
+      heroOrnament.style.transform = `translateY(${-heroProgress * 36}px) scale(${1 - heroProgress * 0.1})`;
+
+      // Atualiza cada seção de integrante
+      for (const ctrl of sectionControllers) {
+        const rect = ctrl.section.getBoundingClientRect();
+        const scrollable = rect.height - vh;
+
+        // Pré-carrega quando estiver próximo da viewport
+        if (rect.top < vh * 2.2 && rect.bottom > -vh) {
+          preloadPerson(ctrl.person);
+          if (ctrl.index + 1 < TEAM.length) {
+            preloadPerson(TEAM[ctrl.index + 1]);
+          }
+        }
+
+        if (rect.bottom <= 0 || rect.top >= vh) {
+          ctrl.stage.style.opacity = "0";
+          continue;
+        }
+
+        // Progresso de visibilidade total (já surge animando ao entrar na tela)
+        const totalSpan = rect.height + vh;
+        const animProgress = clamp((vh - rect.top) / totalSpan, 0, 1);
+
+        // Progresso dentro da área sticky para fade-in / fade-out
+        const rawProgress = scrollable > 0 ? -rect.top / scrollable : 0;
+        const p = clamp(rawProgress, 0, 1);
+
+        let opacity = 1;
+        if (rect.top > 0) {
+          opacity = clamp(1 - rect.top / (vh * 0.55), 0, 1);
+        }
+
+        const scale = 0.96 + 0.04 * opacity;
+        const translateY = (1 - opacity) * 14;
+
+        ctrl.stage.style.opacity = opacity.toFixed(3);
+        ctrl.stage.style.transform = `translateY(${translateY.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+
+        // Mapeia o progresso total em vai-e-volta (ida até o centro, volta ao sair)
+        const pingPong = animProgress <= 0.5 ? animProgress * 2 : (1 - animProgress) * 2;
+        const frameIdx = Math.min(
+          ctrl.person.frames - 1,
+          Math.max(0, Math.round(pingPong * (ctrl.person.frames - 1)))
+        );
+        ctrl.drawFrame(frameIdx);
+      }
+
+      // Revela e anima o finale quando entrar na tela
+      const finaleRect = finaleSection.getBoundingClientRect();
+      const finaleInView = finaleRect.top < vh && finaleRect.bottom > 0;
+      if (finaleRect.top < vh * 0.78) {
+        finaleSection.classList.add("is-visible");
+      }
+      if (finaleInView && !finaleActive) {
+        finaleActive = true;
+        TEAM.forEach(preloadPerson);
+        requestAnimationFrame(animateFinale);
+      } else if (!finaleInView && finaleActive) {
+        finaleActive = false;
+      }
+    }
+
+    function requestUpdate() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateOnScroll);
+      }
+    }
+
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate, { passive: true });
+    updateOnScroll();
+  </script>
+</body>
+</html>
