@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Cartão de Natal da Equipe</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
       --navy-deep: #030b1a;
@@ -35,14 +38,12 @@
     body {
       min-height: 100vh;
       overflow-x: hidden;
-      background: linear-gradient(
-        180deg,
-        #020814 0%,
-        #071734 25%,
-        #0c254e 50%,
-        #081b3d 75%,
-        #030b1a 100%
-      );
+      background: linear-gradient(180deg,
+          #020814 0%,
+          #071734 25%,
+          #0c254e 50%,
+          #081b3d 75%,
+          #030b1a 100%);
       background-attachment: fixed;
     }
 
@@ -351,12 +352,29 @@
       transform: translateY(var(--y-offset, 0px)) scale(var(--depth-scale, 1));
     }
 
-    .finale-section.is-visible .lineup-person:nth-child(1) { transition-delay: 0.05s; }
-    .finale-section.is-visible .lineup-person:nth-child(2) { transition-delay: 0.14s; }
-    .finale-section.is-visible .lineup-person:nth-child(3) { transition-delay: 0.23s; }
-    .finale-section.is-visible .lineup-person:nth-child(4) { transition-delay: 0.32s; }
-    .finale-section.is-visible .lineup-person:nth-child(5) { transition-delay: 0.41s; }
-    .finale-section.is-visible .lineup-person:nth-child(6) { transition-delay: 0.50s; }
+    .finale-section.is-visible .lineup-person:nth-child(1) {
+      transition-delay: 0.05s;
+    }
+
+    .finale-section.is-visible .lineup-person:nth-child(2) {
+      transition-delay: 0.14s;
+    }
+
+    .finale-section.is-visible .lineup-person:nth-child(3) {
+      transition-delay: 0.23s;
+    }
+
+    .finale-section.is-visible .lineup-person:nth-child(4) {
+      transition-delay: 0.32s;
+    }
+
+    .finale-section.is-visible .lineup-person:nth-child(5) {
+      transition-delay: 0.41s;
+    }
+
+    .finale-section.is-visible .lineup-person:nth-child(6) {
+      transition-delay: 0.50s;
+    }
 
     .lineup-person canvas {
       width: 185%;
@@ -384,8 +402,8 @@
       margin-top: 8px;
       padding: 14px 20px;
       border-radius: 16px;
-      background: rgba(8, 26, 56, 0.5);
-      border: 1px solid rgba(255, 216, 77, 0.2);
+
+      border: 0px solid rgba(255, 216, 77, 0.2);
       color: var(--yellow-msg);
       font-size: clamp(0.92rem, 3.6vw, 1.05rem);
       line-height: 1.45;
@@ -400,13 +418,29 @@
     }
 
     @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0px) rotate(-1deg); }
-      50% { transform: translateY(-10px) rotate(1deg); }
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(-1deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(1deg);
+      }
     }
 
     @keyframes hintPulse {
-      0%, 100% { opacity: 0.45; transform: translate(-50%, 0); }
-      50% { opacity: 1; transform: translate(-50%, 6px); }
+
+      0%,
+      100% {
+        opacity: 0.45;
+        transform: translate(-50%, 0);
+      }
+
+      50% {
+        opacity: 1;
+        transform: translate(-50%, 6px);
+      }
     }
 
     @media (min-width: 768px) {
@@ -414,9 +448,11 @@
         width: 360px;
         max-height: 68dvh;
       }
+
       .lineup-person {
         margin: 0 -14px;
       }
+
       .lineup-person canvas {
         width: 154%;
         max-width: 252px;
@@ -424,13 +460,15 @@
     }
   </style>
 </head>
+
 <body>
   <canvas id="particles-canvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scroll-progress"></div>
 
   <audio id="bg-music" src="assets/idokay - We Wish You a Merry Christmas.mp3" loop preload="auto"></audio>
   <button class="music-toggle" id="music-toggle" aria-label="Alternar música" title="Música">
-    <svg id="icon-sound-on" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+    <svg id="icon-sound-on" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+      style="display:none;">
       <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
       <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
       <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
@@ -447,14 +485,7 @@
     <section class="hero-section" id="hero">
       <div class="hero-ornament-wrap" id="hero-ornament">
         <div class="hero-glow"></div>
-        <img
-          src="assets/bola.webp"
-          alt="Bola de Natal"
-          class="hero-ball"
-          width="600"
-          height="848"
-          decoding="async"
-        />
+        <img src="assets/bola.webp" alt="Bola de Natal" class="hero-ball" width="600" height="848" decoding="async" />
         <h1 class="hero-subtitle">Feliz Natal</h1>
         <p class="hero-caption">Uma mensagem especial da nossa equipe</p>
       </div>
@@ -473,15 +504,16 @@
     <!-- 3. TODOS JUNTOS LADO A LADO -->
     <section class="finale-section" id="finale">
       <div class="finale-header">
+        <p class="finale-footer-msg">
+          Celebramos a vida, a esperança e o verdadeiro dono desta festa: Jesus Cristo!
+        </p>
         <h2 class="finale-title">Boas Festas!</h2>
-        <p class="finale-subtitle">Com carinho, toda a nossa equipe</p>
+        <p class="finale-subtitle">Com carinho de toda a equipe GTED</p>
       </div>
 
       <div class="team-lineup" id="team-lineup"></div>
 
-      <p class="finale-footer-msg">
-        Feliz Natal! Celebre Jesus, o maior presente que Deus nos deu.
-      </p>
+
     </section>
   </main>
 
@@ -489,7 +521,7 @@
     // =========================================================================
     // CONFIGURAÇÃO DA EQUIPE (edite aqui as mensagens de cada pessoa depois!)
     // =========================================================================
-    const DEFAULT_MESSAGE = "Feliz Natal! Celebre Jesus, o maior presente que Deus nos deu.";
+    const DEFAULT_MESSAGE = "FALTA A SUA MENSAGEM DE NATAL AQUI, POR FAVOR ME MANDA!";
 
     const TEAM = [
       {
@@ -504,35 +536,35 @@
         name: "Jane",
         frames: 37,
         finaleFrame: 18,
-        message: DEFAULT_MESSAGE,
+        message: "Que o amor de Jesus nos renove e nos faça mais humanos.",
       },
       {
         id: "jesse",
-        name: "Jesse",
+        name: "Sabino",
         frames: 37,
         finaleFrame: 18,
         message: DEFAULT_MESSAGE,
       },
       {
         id: "cris",
-        name: "Cris",
+        name: "C. Silva",
         frames: 37,
         finaleFrame: 18,
-        message: DEFAULT_MESSAGE,
+        message: "Boas festas! Que não falte amor, saúde e bons motivos para sorrir.",
       },
       {
         id: "paz",
         name: "Paz",
         frames: 41,
         finaleFrame: 20,
-        message: DEFAULT_MESSAGE,
+        message: "Que a Luz de Cristo ilumine sua noite de Natal",
       },
       {
         id: "patricia",
-        name: "Patricia",
+        name: "Patrícia",
         frames: 37,
         finaleFrame: 18,
-        message: DEFAULT_MESSAGE,
+        message: "Feliz Natal! Celebre Jesus, o maior presente que Deus nos deu.",
       },
     ];
 
@@ -725,12 +757,12 @@
 
     // Monta o finale com Patricia no meio, sobreposição e profundidade
     const FINALE_ORDER = [
-      { id: "aurelio",  z: 2, scale: 0.93, y: "6px"  },
-      { id: "jane",     z: 4, scale: 0.98, y: "2px"  },
+      { id: "aurelio", z: 2, scale: 0.93, y: "6px" },
+      { id: "jane", z: 4, scale: 0.98, y: "2px" },
       { id: "patricia", z: 6, scale: 1.06, y: "-4px" },
-      { id: "jesse",    z: 5, scale: 1.00, y: "0px"  },
-      { id: "cris",     z: 3, scale: 0.95, y: "5px"  },
-      { id: "paz",      z: 1, scale: 0.91, y: "8px"  },
+      { id: "jesse", z: 5, scale: 1.00, y: "0px" },
+      { id: "cris", z: 3, scale: 0.95, y: "5px" },
+      { id: "paz", z: 1, scale: 0.91, y: "8px" },
     ];
 
     const finaleControllers = FINALE_ORDER.map((cfg, idx) => {
@@ -896,7 +928,7 @@
 
       function tryPlay() {
         if (userMuted || !audio.paused) return;
-        audio.play().then(syncIcon).catch(() => {});
+        audio.play().then(syncIcon).catch(() => { });
       }
 
       btn.addEventListener("click", (e) => {
@@ -904,7 +936,7 @@
         if (audio.paused) {
           userMuted = false;
           audio.muted = false;
-          audio.play().then(syncIcon).catch(() => {});
+          audio.play().then(syncIcon).catch(() => { });
         } else {
           userMuted = true;
           audio.pause();
@@ -920,4 +952,5 @@
     })();
   </script>
 </body>
+
 </html>
